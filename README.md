@@ -60,10 +60,16 @@
 ## Локальный запуск
 
 1. Клонировать репозиторий.
-2. Настроить строку подключения к SQL Server в конфигурации сервера.
-3. Применить EF Core migrations с помощью предоставленного скрипта или стандартных инструментов EF Core.
-4. Запустить ASP.NET Core сервер.
-5. Запустить клиент Blazor WebAssembly.
+2. Запустить MS SQL Server в Docker:
+   ```bash
+   docker compose up -d
+   ```
+3. Восстановить базу данных `Test` (схема и данные) из дампа `db/Test.sql`:
+   ```bash
+   docker exec -i testspace-mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "Your_Strong_Password123" -C -i /db/Test.sql
+   ```
+   *(Альтернативно можно применить EF Core migrations через `apply-migrations.cmd` или `dotnet ef database update`.)*
+4. При необходимости изменить строку подключения в `LX.TestSpace.Server/appsettings.json` (по умолчанию настроена на контейнер `localhost,1433`, база `Test`).
+5. Запустить ASP.NET Core сервер (`run-backend.cmd`) и клиент Blazor WebAssembly.
 
-В репозитории есть скрипты для применения миграций и запуска backend.
 
